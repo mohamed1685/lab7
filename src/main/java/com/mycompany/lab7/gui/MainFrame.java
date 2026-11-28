@@ -4,6 +4,8 @@
  */
 package com.mycompany.lab7.gui;
 
+import com.mycompany.lab7.model.FullTimeEmployee;
+
 /**
  *
  * @author LOQ
@@ -21,6 +23,7 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame(com.mycompany.lab7.handler.EmployeeHandler handler){
         this();
         this.handler=handler;
+        refreshEmployeeTable(this.handler.getAllEmployees()); 
     }
 
     /**
@@ -79,10 +82,12 @@ public class MainFrame extends javax.swing.JFrame {
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jButton3.setText("Delete");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
         jButton5.setText("Search");
+        jButton5.addActionListener(this::jButton5ActionPerformed);
 
         jLabel1.setText("Employee Search");
 
@@ -157,6 +162,69 @@ public class MainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
 
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        String search = jTextField1.getText().trim();
+        if(search.isEmpty()){
+            refreshEmployeeTable(handler.getAllEmployees());
+        }
+        else{
+            refreshEmployeeTable(handler.searchEmployeesByName(search));
+        }
+        
+        
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+       int selectedRow= jTable1.getSelectedRow();
+       if(selectedRow==-1){
+           javax.swing.JOptionPane.showMessageDialog(this,"Please select an employee","delete employee",javax.swing.JOptionPane.WARNING_MESSAGE);
+           return;
+       }
+        int id = Integer.parseInt(jTable1.getValueAt(selectedRow, 0).toString());
+        handler.removeEmployee(id);
+        refreshEmployeeTable(handler.getAllEmployees());       
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    
+    private void refreshEmployeeTable(java.util.List<com.mycompany.lab7.model.Employee> list){
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+           
+        for(com.mycompany.lab7.model.Employee e : list){
+        String deptName = (e.getDepartment() != null) ? e.getDepartment().getName() : "";
+        String type;
+        double pay;
+            if(e instanceof com.mycompany.lab7.model.FullTimeEmployee ft ){
+                pay = ft.getBasicSalary()+ft.getMonthlyBonus();
+                type= "Full-Time";
+                
+            } 
+            else if (e instanceof com.mycompany.lab7.model.PartTimeEmployee pt) {
+            type = "Part-Time";
+            pay = pt.getHourlyRate() * pt.getHoursWorkedPerMonth();
+            }
+            else {
+            type = "Employee";
+            pay = 0.0;
+        }
+            model.addRow(new Object[]{
+            e.getId(),
+            e.getFullName(),
+            e.getAge(),
+            e.getPosition(),
+            deptName,
+            type,
+            pay
+            });
+            
+        }
+    }
+    
+    
+    
+    
+    
+    
     /**
      * @param args the command line arguments
      */

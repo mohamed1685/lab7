@@ -19,6 +19,8 @@ public class LoginFrame extends javax.swing.JFrame {
      */
     public LoginFrame() {
         initComponents();
+        setLocationRelativeTo(null);
+        getRootPane().setDefaultButton(jButton1);
     }
     public LoginFrame(com.mycompany.lab7.handler.EmployeeHandler handler){
         this();
@@ -107,6 +109,9 @@ public class LoginFrame extends javax.swing.JFrame {
        String pass = new String(jPasswordField1.getPassword());
        
        if(pass.equals("admin1234")&&user.equals("admin")){
+           if (handler == null) {
+               handler = new com.mycompany.lab7.handler.EmployeeHandler();
+           }
            new MainFrame(handler).setVisible(true);
            this.dispose();
        }

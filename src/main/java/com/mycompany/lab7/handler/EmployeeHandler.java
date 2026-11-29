@@ -20,23 +20,18 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class EmployeeHandler {
 
-    // Application data
     private ArrayList<Employee> employees;
     private HashMap<Integer, Department> departments;
 
-    // Where application data will be stored
     private final Path dataFile;
 
-    // Default constructor
     public EmployeeHandler() {
         this(Path.of("data", "ems-data.dat"));
     }
 
-    // Allows a custom data file path (useful for testing)
     public EmployeeHandler(Path dataFile) {
         this.dataFile = dataFile;
 
@@ -46,11 +41,6 @@ public class EmployeeHandler {
         loadData();
     }
 
-    // =========================================================
-    // EMPLOYEE OPERATIONS
-    // =========================================================
-
-    // Add a new employee
     public void addEmployee(Employee employee) {
 
         validateEmployee(employee);
@@ -65,7 +55,6 @@ public class EmployeeHandler {
         saveData();
     }
 
-    // Update an existing employee
     public void updateEmployee(int oldId, Employee updatedEmployee) {
 
         int index = getEmployeeIndex(oldId);
@@ -78,7 +67,6 @@ public class EmployeeHandler {
 
         validateEmployee(updatedEmployee);
 
-        // Allow keeping the same ID, but prevent duplicate IDs
         Employee existing = findEmployeeById(updatedEmployee.getId());
 
         if (existing != null && updatedEmployee.getId() != oldId) {
@@ -91,7 +79,6 @@ public class EmployeeHandler {
         saveData();
     }
 
-    // Remove an employee by ID
     public boolean removeEmployee(int employeeId) {
 
         Employee employee = findEmployeeById(employeeId);
@@ -106,7 +93,6 @@ public class EmployeeHandler {
         return true;
     }
 
-    // Find an employee by ID
     public Employee findEmployeeById(int employeeId) {
 
         for (Employee employee : employees) {
@@ -118,14 +104,12 @@ public class EmployeeHandler {
         return null;
     }
 
-    // Return all employees
     public List<Employee> getAllEmployees() {
         return Collections.unmodifiableList(
             new ArrayList<>(employees)
         );
     }
 
-    // Search employees by name (case-insensitive)
     public List<Employee> searchEmployeesByName(String name) {
 
         List<Employee> results = new ArrayList<>();
@@ -145,7 +129,6 @@ public class EmployeeHandler {
         return results;
     }
 
-    // Filter employees by department ID
     public List<Employee> getEmployeesByDepartment(int departmentId) {
 
         List<Employee> results = new ArrayList<>();
@@ -165,11 +148,6 @@ public class EmployeeHandler {
         return results;
     }
 
-    // =========================================================
-    // DEPARTMENT OPERATIONS
-    // =========================================================
-
-    // Add a new department
     public void addDepartment(Department department) {
 
         validateDepartment(department);
@@ -190,7 +168,6 @@ public class EmployeeHandler {
         saveData();
     }
 
-    // Rename an existing department
     public void updateDepartmentName(int departmentId, String newName) {
 
         Department department = findDepartmentById(departmentId);
@@ -220,14 +197,11 @@ public class EmployeeHandler {
             }
         }
 
-        // Modify the existing object rather than replacing it.
-        // Employees referencing this department remain connected to it.
         department.setName(normalizedName);
 
         saveData();
     }
 
-    // Remove a department by ID
     public boolean removeDepartment(int departmentId) {
 
         Department department = findDepartmentById(departmentId);
@@ -236,7 +210,6 @@ public class EmployeeHandler {
             return false;
         }
 
-        // Prevent deletion if employees still reference this department
         for (Employee employee : employees) {
 
             if (employee.getDepartment() == department) {
@@ -253,12 +226,10 @@ public class EmployeeHandler {
         return true;
     }
 
-    // Find a department by ID
     public Department findDepartmentById(int departmentId) {
         return departments.get(departmentId);
     }
 
-    // Return all departments
     public List<Department> getAllDepartments() {
 
         List<Department> result =
@@ -269,7 +240,6 @@ public class EmployeeHandler {
         return Collections.unmodifiableList(result);
     }
 
-    // Check whether a department name already exists
     private boolean departmentNameExists(String name) {
 
         for (Department department : departments.values()) {
@@ -281,10 +251,6 @@ public class EmployeeHandler {
 
         return false;
     }
-
-    // =========================================================
-    // VALIDATION
-    // =========================================================
 
     private void validateEmployee(Employee employee) {
 
@@ -322,8 +288,6 @@ public class EmployeeHandler {
             );
         }
 
-        // Ensure the employee references a department
-        // actually managed by this handler.
         Department registeredDepartment =
             departments.get(employee.getDepartment().getId());
 
@@ -392,11 +356,6 @@ public class EmployeeHandler {
         return -1;
     }
 
-    // =========================================================
-    // FILE SERIALIZATION
-    // =========================================================
-
-    // Save both collections as one object graph
     private void saveData() {
 
         try {
@@ -425,10 +384,8 @@ public class EmployeeHandler {
         }
     }
 
-    // Load data when the handler is constructed
     private void loadData() {
 
-        // First launch: no file exists yet
         if (!Files.exists(dataFile)) {
             return;
         }
@@ -455,17 +412,12 @@ public class EmployeeHandler {
 
         } catch (IOException | ClassNotFoundException e) {
 
-            // Do not silently replace corrupted data with empty collections.
             throw new IllegalStateException(
                 "Failed to load application data: " + e.getMessage(),
                 e
             );
         }
     }
-
-    // =========================================================
-    // SERIALIZATION CONTAINER
-    // =========================================================
 
     private static class DataStore implements Serializable {
 

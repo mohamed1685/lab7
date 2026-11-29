@@ -385,7 +385,7 @@ public class EmployeeHandler {
     }
 
     private void loadData() {
-employees = new ArrayList<>();
+    employees = new ArrayList<>();
         departments = new HashMap<>();
 
         if (!Files.exists(dataFile)) {
@@ -444,3 +444,4 @@ employees = new ArrayList<>();
         }
     }
 }
+    

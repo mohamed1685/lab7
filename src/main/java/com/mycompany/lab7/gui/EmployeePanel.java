@@ -6,8 +6,6 @@ package com.mycompany.lab7.gui;
 
 import com.mycompany.lab7.handler.EmployeeHandler;
 import com.mycompany.lab7.model.Employee;
-import com.mycompany.lab7.model.FullTimeEmployee;
-import com.mycompany.lab7.model.PartTimeEmployee;
 import java.awt.Frame;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -32,18 +30,20 @@ public class EmployeePanel extends javax.swing.JPanel {
         refreshEmployeeTable(this.handler.getAllEmployees());
     }
 
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jTextField1 = new javax.swing.JTextField();
-        jButton5 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        scrollEmployees = new javax.swing.JScrollPane();
+        tblEmployees = new javax.swing.JTable();
+        btnAdd = new javax.swing.JButton();
+        btnEdit = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        lblSearch = new javax.swing.JLabel();
 
-        jTable1.setModel(new DefaultTableModel(
+        tblEmployees.setModel(new DefaultTableModel(
             new Object [][] {},
             new String [] {
                 "ID", "Name", "Age", "Position", "Department", "Type", "Salary/Pay"
@@ -54,66 +54,66 @@ public class EmployeePanel extends javax.swing.JPanel {
                 return false;
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        scrollEmployees.setViewportView(tblEmployees);
 
-        jButton1.setText("Add");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnAdd.setText("Add");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
 
-        jButton2.setText("Edit");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        btnEdit.setText("Edit");
+        btnEdit.addActionListener(this::btnEditActionPerformed);
 
-        jButton3.setText("Delete");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        btnDelete.setText("Delete");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
-        jTextField1.addActionListener(this::jTextField1ActionPerformed);
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
 
-        jButton5.setText("Search");
-        jButton5.addActionListener(this::jButton5ActionPerformed);
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
-        jLabel1.setText("Employee Search");
+        lblSearch.setText("Employee Search");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 744, Short.MAX_VALUE)
+            .addComponent(scrollEmployees, javax.swing.GroupLayout.DEFAULT_SIZE, 744, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
+                    .addComponent(lblSearch)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(59, 59, 59)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(59, 59, 59)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton5)))
+                        .addComponent(btnSearch)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrollEmployees, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(36, 36, 36)
-                .addComponent(jLabel1)
+                .addComponent(lblSearch)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5))
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 87, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(84, 84, 84))
         );
-    }
+    }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {
         if (handler == null) {
             return;
         }
@@ -126,12 +126,12 @@ public class EmployeePanel extends javax.swing.JPanel {
         refreshEmployeeTable(handler.getAllEmployees());
     }
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {
         if (handler == null) {
             return;
         }
 
-        int selectedRow = jTable1.getSelectedRow();
+        int selectedRow = tblEmployees.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(
                     this,
@@ -142,7 +142,7 @@ public class EmployeePanel extends javax.swing.JPanel {
             return;
         }
 
-        int id = Integer.parseInt(jTable1.getValueAt(selectedRow, 0).toString());
+        int id = Integer.parseInt(tblEmployees.getValueAt(selectedRow, 0).toString());
         Employee employee = handler.findEmployeeById(id);
         if (employee == null) {
             return;
@@ -156,12 +156,12 @@ public class EmployeePanel extends javax.swing.JPanel {
         refreshEmployeeTable(handler.getAllEmployees());
     }
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {
         if (handler == null) {
             return;
         }
 
-        int selectedRow = jTable1.getSelectedRow();
+        int selectedRow = tblEmployees.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(
                     this,
@@ -172,8 +172,8 @@ public class EmployeePanel extends javax.swing.JPanel {
             return;
         }
 
-        int id = Integer.parseInt(jTable1.getValueAt(selectedRow, 0).toString());
-        String name = jTable1.getValueAt(selectedRow, 1).toString();
+        int id = Integer.parseInt(tblEmployees.getValueAt(selectedRow, 0).toString());
+        String name = tblEmployees.getValueAt(selectedRow, 1).toString();
 
         int confirm = JOptionPane.showConfirmDialog(
                 this,
@@ -190,16 +190,16 @@ public class EmployeePanel extends javax.swing.JPanel {
         refreshEmployeeTable(handler.getAllEmployees());
     }
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {
-        jButton5ActionPerformed(evt);
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {
+        btnSearchActionPerformed(evt);
     }
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {
         if (handler == null) {
             return;
         }
 
-        String query = jTextField1.getText().trim();
+        String query = txtSearch.getText().trim();
         if (query.isEmpty()) {
             refreshEmployeeTable(handler.getAllEmployees());
             return;
@@ -246,7 +246,7 @@ public class EmployeePanel extends javax.swing.JPanel {
     }
 
     public void refreshEmployeeTable(List<Employee> list) {
-        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        DefaultTableModel model = (DefaultTableModel) tblEmployees.getModel();
         model.setRowCount(0);
 
         for (Employee e : list) {
@@ -263,12 +263,14 @@ public class EmployeePanel extends javax.swing.JPanel {
         }
     }
 
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnEdit;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JLabel lblSearch;
+    private javax.swing.JScrollPane scrollEmployees;
+    private javax.swing.JTable tblEmployees;
+    private javax.swing.JTextField txtSearch;
+    // End of variables declaration//GEN-END:variables
 }

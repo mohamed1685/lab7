@@ -24,7 +24,7 @@ public class EmployeeDialog extends javax.swing.JDialog {
     public EmployeeDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        getRootPane().setDefaultButton(Save);
+        getRootPane().setDefaultButton(btnSave);
     }
 
     public EmployeeDialog(java.awt.Frame parent, boolean modal, EmployeeHandler handler) {
@@ -48,58 +48,51 @@ public class EmployeeDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel6 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        lblId = new javax.swing.JTextField();
+        lblId = new javax.swing.JLabel();
+        lblName = new javax.swing.JLabel();
+        lblAge = new javax.swing.JLabel();
+        lblPosition = new javax.swing.JLabel();
+        lblDepartment = new javax.swing.JLabel();
+        lblEmployeeType = new javax.swing.JLabel();
+        lblPay1 = new javax.swing.JLabel();
+        lblPay2 = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
         txtName = new javax.swing.JTextField();
         txtAge = new javax.swing.JTextField();
         txtPosition = new javax.swing.JTextField();
         txtPay1 = new javax.swing.JTextField();
-        jLabel10 = new javax.swing.JLabel();
         txtPay2 = new javax.swing.JTextField();
         cmbDepartment = new javax.swing.JComboBox<>();
-        jComboBox2 = new javax.swing.JComboBox<>();
-        jLabel11 = new javax.swing.JLabel();
-        Save = new javax.swing.JButton();
-        Cancel = new javax.swing.JButton();
-
-        jLabel6.setText("jLabel6");
-
-        jLabel9.setText("jLabel9");
+        cmbEmployeeType = new javax.swing.JComboBox<>();
+        btnSave = new javax.swing.JButton();
+        btnCancel = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jLabel1.setText("Employee ID");
+        lblId.setText("Employee ID");
 
-        jLabel2.setText("Full Name");
+        lblName.setText("Full Name");
 
-        jLabel3.setText("Age");
+        lblAge.setText("Age");
 
-        jLabel4.setText("Position");
+        lblPosition.setText("Position");
 
-        jLabel5.setText("Department");
+        lblDepartment.setText("Department");
 
-        jLabel7.setText("Employee Type");
+        lblEmployeeType.setText("Employee Type");
 
-        jLabel8.setText("Basic Salary");
+        lblPay1.setText("Basic Salary");
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Full-Time", "Part-Time" }));
-        jComboBox2.addActionListener(this::jComboBox2ActionPerformed);
+        lblPay2.setText("Monthly Bonus");
 
-        jLabel11.setText("Monthly Bonus");
+        cmbEmployeeType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Full-Time", "Part-Time" }));
+        cmbEmployeeType.addActionListener(this::cmbEmployeeTypeActionPerformed);
 
-        Save.setText("Save");
-        Save.addActionListener(this::SaveActionPerformed);
+        btnSave.setText("Save");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
 
-        Cancel.setText("Cancel");
-        Cancel.addActionListener(this::CancelActionPerformed);
+        btnCancel.setText("Cancel");
+        btnCancel.addActionListener(this::btnCancelActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -108,31 +101,28 @@ public class EmployeeDialog extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel10)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel7)
-                            .addComponent(jLabel8)
-                            .addComponent(jLabel11))
-                        .addGap(44, 44, 44)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jComboBox2, 0, 140, Short.MAX_VALUE)
-                            .addComponent(txtPay1)
-                            .addComponent(txtPay2)
-                            .addComponent(cmbDepartment, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtPosition)
-                            .addComponent(txtAge)
-                            .addComponent(txtName)
-                            .addComponent(lblId))
-                        .addGap(70, 70, 70)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(Save, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(Cancel, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(lblId)
+                    .addComponent(lblName)
+                    .addComponent(lblAge)
+                    .addComponent(lblPosition)
+                    .addComponent(lblDepartment)
+                    .addComponent(lblEmployeeType)
+                    .addComponent(lblPay1)
+                    .addComponent(lblPay2))
+                .addGap(44, 44, 44)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cmbEmployeeType, 0, 140, Short.MAX_VALUE)
+                    .addComponent(txtPay1)
+                    .addComponent(txtPay2)
+                    .addComponent(cmbDepartment, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtPosition)
+                    .addComponent(txtAge)
+                    .addComponent(txtName)
+                    .addComponent(txtId))
+                .addGap(70, 70, 70)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(48, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -140,46 +130,45 @@ public class EmployeeDialog extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(lblId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblId)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel2)
+                            .addComponent(lblName)
                             .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
+                            .addComponent(lblAge)
                             .addComponent(txtAge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(6, 6, 6)
-                        .addComponent(Save, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
+                    .addComponent(lblPosition)
                     .addComponent(txtPosition, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel5)
+                            .addComponent(lblDepartment)
                             .addComponent(cmbDepartment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(21, 21, 21)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel7)
-                            .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(lblEmployeeType)
+                            .addComponent(cmbEmployeeType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(24, 24, 24)
-                        .addComponent(Cancel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
+                    .addComponent(lblPay1)
                     .addComponent(txtPay1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel10)
-                    .addComponent(jLabel11)
+                    .addComponent(lblPay2)
                     .addComponent(txtPay2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(48, Short.MAX_VALUE))
         );
@@ -187,20 +176,20 @@ public class EmployeeDialog extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void cmbEmployeeTypeActionPerformed(java.awt.event.ActionEvent evt) {
         updatePayLabels();
     }
 
-    private void CancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelActionPerformed
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         dispose();
-    }//GEN-LAST:event_CancelActionPerformed
+    }//GEN-LAST:event_btnCancelActionPerformed
 
-    private void SaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveActionPerformed
-       if (handler == null) {
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        if (handler == null) {
             return;
         }
 
-        String idText = lblId.getText().trim();
+        String idText = txtId.getText().trim();
         String name = txtName.getText().trim();
         String ageText = txtAge.getText().trim();
         String position = txtPosition.getText().trim();
@@ -255,7 +244,7 @@ public class EmployeeDialog extends javax.swing.JDialog {
                 return;
             }
 
-            String type = (String) jComboBox2.getSelectedItem();
+            String type = (String) cmbEmployeeType.getSelectedItem();
             Employee employee;
             if ("Part-Time".equals(type)) {
                 employee = new PartTimeEmployee(id, name, age, dept, position, pay1, pay2);
@@ -297,7 +286,7 @@ public class EmployeeDialog extends javax.swing.JDialog {
                     JOptionPane.ERROR_MESSAGE
             );
         }
-    }//GEN-LAST:event_SaveActionPerformed
+    }//GEN-LAST:event_btnSaveActionPerformed
 
     private void loadDepartments() {
         cmbDepartment.removeAllItems();
@@ -310,18 +299,18 @@ public class EmployeeDialog extends javax.swing.JDialog {
     }
 
     private void updatePayLabels() {
-        String type = (String) jComboBox2.getSelectedItem();
+        String type = (String) cmbEmployeeType.getSelectedItem();
         if ("Part-Time".equals(type)) {
-            jLabel8.setText("Hourly Rate");
-            jLabel11.setText("Hours Worked");
+            lblPay1.setText("Hourly Rate");
+            lblPay2.setText("Hours Worked");
         } else {
-            jLabel8.setText("Basic Salary");
-            jLabel11.setText("Monthly Bonus");
+            lblPay1.setText("Basic Salary");
+            lblPay2.setText("Monthly Bonus");
         }
     }
 
     private void fillEmployeeFields(Employee employee) {
-        lblId.setText(String.valueOf(employee.getId()));
+        txtId.setText(String.valueOf(employee.getId()));
         txtName.setText(employee.getFullName());
         txtAge.setText(String.valueOf(employee.getAge()));
         txtPosition.setText(employee.getPosition());
@@ -331,11 +320,11 @@ public class EmployeeDialog extends javax.swing.JDialog {
         }
 
         if (employee instanceof FullTimeEmployee ft) {
-            jComboBox2.setSelectedItem("Full-Time");
+            cmbEmployeeType.setSelectedItem("Full-Time");
             txtPay1.setText(String.valueOf(ft.getBasicSalary()));
             txtPay2.setText(String.valueOf(ft.getMonthlyBonus()));
         } else if (employee instanceof PartTimeEmployee pt) {
-            jComboBox2.setSelectedItem("Part-Time");
+            cmbEmployeeType.setSelectedItem("Part-Time");
             txtPay1.setText(String.valueOf(pt.getHourlyRate()));
             txtPay2.setText(String.valueOf(pt.getHoursWorkedPerMonth()));
         }
@@ -367,23 +356,20 @@ public class EmployeeDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Cancel;
-    private javax.swing.JButton Save;
+    private javax.swing.JButton btnCancel;
+    private javax.swing.JButton btnSave;
     private javax.swing.JComboBox<com.mycompany.lab7.model.Department> cmbDepartment;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JTextField lblId;
+    private javax.swing.JComboBox<String> cmbEmployeeType;
+    private javax.swing.JLabel lblAge;
+    private javax.swing.JLabel lblDepartment;
+    private javax.swing.JLabel lblEmployeeType;
+    private javax.swing.JLabel lblId;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblPay1;
+    private javax.swing.JLabel lblPay2;
+    private javax.swing.JLabel lblPosition;
     private javax.swing.JTextField txtAge;
+    private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtPay1;
     private javax.swing.JTextField txtPay2;

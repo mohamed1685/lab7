@@ -31,13 +31,13 @@ public class MainFrame extends javax.swing.JFrame {
         departmentPanel = new DepartmentPanel(handler);
         employeePanel = new EmployeePanel(handler);
 
-        jTabbedPane1.removeAll();
-        jTabbedPane1.addTab("Departments", departmentPanel);
-        jTabbedPane1.addTab("Employees", employeePanel);
-        jTabbedPane1.addChangeListener(e -> {
-            if (jTabbedPane1.getSelectedComponent() == departmentPanel) {
+        tabbedPane.removeAll();
+        tabbedPane.addTab("Departments", departmentPanel);
+        tabbedPane.addTab("Employees", employeePanel);
+        tabbedPane.addChangeListener(e -> {
+            if (tabbedPane.getSelectedComponent() == departmentPanel) {
                 departmentPanel.refreshDepartmentTable();
-            } else if (jTabbedPane1.getSelectedComponent() == employeePanel) {
+            } else if (tabbedPane.getSelectedComponent() == employeePanel) {
                 employeePanel.refreshEmployeeTable();
             }
         });
@@ -47,7 +47,7 @@ public class MainFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jTabbedPane1 = new javax.swing.JTabbedPane();
+        tabbedPane = new javax.swing.JTabbedPane();
         lblWelcome = new javax.swing.JLabel();
         btnLogout = new javax.swing.JButton();
 
@@ -66,7 +66,7 @@ public class MainFrame extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 756, Short.MAX_VALUE)
+                    .addComponent(tabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, 756, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblWelcome)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -81,7 +81,7 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(lblWelcome)
                     .addComponent(btnLogout))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 575, Short.MAX_VALUE))
+                .addComponent(tabbedPane, javax.swing.GroupLayout.DEFAULT_SIZE, 575, Short.MAX_VALUE))
         );
 
         pack();
@@ -110,7 +110,7 @@ public class MainFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogout;
-    private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JLabel lblWelcome;
+    private javax.swing.JTabbedPane tabbedPane;
     // End of variables declaration//GEN-END:variables
 }

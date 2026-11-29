@@ -199,12 +199,44 @@ public class EmployeePanel extends javax.swing.JPanel {
             return;
         }
 
-        String search = jTextField1.getText().trim();
-        if (search.isEmpty()) {
+        String query = jTextField1.getText().trim();
+        if (query.isEmpty()) {
             refreshEmployeeTable(handler.getAllEmployees());
-        } else {
-            refreshEmployeeTable(handler.searchEmployeesByName(search));
+            return;
         }
+
+        Integer targetId = null;
+        try {
+            targetId = Integer.parseInt(query);
+        } catch (NumberFormatException ignored) {
+        }
+
+        String lowerQuery = query.toLowerCase();
+        List<Employee> matches = new java.util.ArrayList<>();
+
+        for (Employee e : handler.getAllEmployees()) {
+            boolean idMatch = (targetId != null && e.getId() == targetId);
+            boolean nameMatch = (e.getFullName() != null
+                    && e.getFullName().toLowerCase().contains(lowerQuery));
+            boolean deptMatch = (e.getDepartment() != null
+                    && e.getDepartment().getName() != null
+                    && e.getDepartment().getName().toLowerCase().contains(lowerQuery));
+
+            if (idMatch || nameMatch || deptMatch) {
+                matches.add(e);
+            }
+        }
+
+        if (matches.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No matching employees found.",
+                    "Search Employee",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
+
+        refreshEmployeeTable(matches);
     }
 
     public void refreshEmployeeTable() {
@@ -219,28 +251,14 @@ public class EmployeePanel extends javax.swing.JPanel {
 
         for (Employee e : list) {
             String deptName = (e.getDepartment() != null) ? e.getDepartment().getName() : "";
-            String type;
-            double pay;
-
-            if (e instanceof FullTimeEmployee ft) {
-                pay = ft.getBasicSalary() + ft.getMonthlyBonus();
-                type = "Full-Time";
-            } else if (e instanceof PartTimeEmployee pt) {
-                type = "Part-Time";
-                pay = pt.getHourlyRate() * pt.getHoursWorkedPerMonth();
-            } else {
-                type = "Employee";
-                pay = 0.0;
-            }
-
             model.addRow(new Object[]{
                 e.getId(),
                 e.getFullName(),
                 e.getAge(),
                 e.getPosition(),
                 deptName,
-                type,
-                pay
+                e.getEmployeeType(),
+                e.calculateMonthlySalary()
             });
         }
     }

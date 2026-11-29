@@ -385,6 +385,8 @@ public class EmployeeHandler {
     }
 
     private void loadData() {
+employees = new ArrayList<>();
+        departments = new HashMap<>();
 
         if (!Files.exists(dataFile)) {
             return;
@@ -403,19 +405,26 @@ public class EmployeeHandler {
 
             DataStore data = (DataStore) object;
 
-            employees = data.employees;
-            departments = data.departments;
-
-            if (employees == null || departments == null) {
+            if (data.employees == null || data.departments == null) {
                 throw new IOException("Application data is incomplete.");
             }
 
-        } catch (IOException | ClassNotFoundException e) {
+            departments = new HashMap<>(data.departments);
+            employees = new ArrayList<>(data.employees);
 
-            throw new IllegalStateException(
-                "Failed to load application data: " + e.getMessage(),
-                e
-            );
+            for (Employee employee : employees) {
+                if (employee != null && employee.getDepartment() != null) {
+                    Department canonicalDept = departments.get(employee.getDepartment().getId());
+                    if (canonicalDept != null) {
+                        employee.setDepartment(canonicalDept);
+                    }
+                }
+            }
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Warning: Failed to load application data: " + e.getMessage());
+            employees = new ArrayList<>();
+            departments = new HashMap<>();
         }
     }
 

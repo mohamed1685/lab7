@@ -5,6 +5,12 @@
 package com.mycompany.lab7.gui;
 
 import com.mycompany.lab7.handler.EmployeeHandler;
+import com.mycompany.lab7.handler.EmployeeHandler;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 /**
  *
@@ -16,15 +22,38 @@ public class MainFrame extends javax.swing.JFrame {
     private EmployeeHandler handler;
     private DepartmentPanel departmentPanel;
     private EmployeePanel employeePanel;
+    private JLabel lblWelcome;
+    private JButton btnLogout;
 
     public MainFrame() {
         initComponents();
+        setupDashboardHeader();
     }
 
     public MainFrame(EmployeeHandler handler) {
         this.handler = handler;
         initComponents();
+        setupDashboardHeader();
         setupTabs();
+    }
+    
+    private void setupDashboardHeader() {
+        JPanel topBar = new JPanel(new BorderLayout());
+        lblWelcome = new JLabel("Welcome, Admin");
+
+        JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
+        btnLogout = new JButton("Logout");
+        btnLogout.addActionListener(e -> {
+            new LoginFrame(handler).setVisible(true);
+            dispose();
+        });
+        rightPanel.add(btnLogout);
+
+        topBar.add(lblWelcome, BorderLayout.WEST);
+        topBar.add(rightPanel, BorderLayout.EAST);
+
+        getContentPane().add(topBar, BorderLayout.NORTH);
+        revalidate();
     }
 
     private void setupTabs() {

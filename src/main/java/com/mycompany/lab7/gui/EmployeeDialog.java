@@ -196,15 +196,33 @@ public class EmployeeDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_CancelActionPerformed
 
     private void SaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveActionPerformed
-        if (handler == null) {
+       if (handler == null) {
             return;
         }
 
+        String idText = lblId.getText().trim();
+        String name = txtName.getText().trim();
+        String ageText = txtAge.getText().trim();
+        String position = txtPosition.getText().trim();
+        String pay1Text = txtPay1.getText().trim();
+        String pay2Text = txtPay2.getText().trim();
         Department dept = (Department) cmbDepartment.getSelectedItem();
+
+        if (idText.isEmpty() || name.isEmpty() || ageText.isEmpty()
+                || position.isEmpty() || pay1Text.isEmpty() || pay2Text.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please fill in all required fields.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
         if (dept == null) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Please add a department first.",
+                    "Please select or add a department first.",
                     "Missing Department",
                     JOptionPane.WARNING_MESSAGE
             );
@@ -212,12 +230,30 @@ public class EmployeeDialog extends javax.swing.JDialog {
         }
 
         try {
-            int id = Integer.parseInt(lblId.getText().trim());
-            String name = txtName.getText().trim();
-            int age = Integer.parseInt(txtAge.getText().trim());
-            String position = txtPosition.getText().trim();
-            double pay1 = Double.parseDouble(txtPay1.getText().trim());
-            double pay2 = Double.parseDouble(txtPay2.getText().trim());
+            int id = Integer.parseInt(idText);
+            int age = Integer.parseInt(ageText);
+            double pay1 = Double.parseDouble(pay1Text);
+            double pay2 = Double.parseDouble(pay2Text);
+
+            if (age <= 0) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Age must be a positive integer.",
+                        "Invalid Age",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            if (pay1 < 0 || pay2 < 0) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Salary, bonus, hourly rate, and working hours cannot be negative.",
+                        "Invalid Pay Values",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
 
             String type = (String) jComboBox2.getSelectedItem();
             Employee employee;
@@ -229,8 +265,20 @@ public class EmployeeDialog extends javax.swing.JDialog {
 
             if (editingEmployee == null) {
                 handler.addEmployee(employee);
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Employee added successfully!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
             } else {
                 handler.updateEmployee(editingEmployee.getId(), employee);
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Employee updated successfully!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
             }
 
             dispose();

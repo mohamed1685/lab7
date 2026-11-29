@@ -14,26 +14,21 @@ public class MainFrame extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
     private EmployeeHandler handler;
-    private DepartmentPanel departmentPanel;
-    private EmployeePanel employeePanel;
 
     public MainFrame() {
         initComponents();
+        setupTabs();
     }
 
     public MainFrame(EmployeeHandler handler) {
         this.handler = handler;
         initComponents();
+        departmentPanel.setHandler(handler);
+        employeePanel.setHandler(handler);
         setupTabs();
     }
 
     private void setupTabs() {
-        departmentPanel = new DepartmentPanel(handler);
-        employeePanel = new EmployeePanel(handler);
-
-        tabbedPane.removeAll();
-        tabbedPane.addTab("Departments", departmentPanel);
-        tabbedPane.addTab("Employees", employeePanel);
         tabbedPane.addChangeListener(e -> {
             if (tabbedPane.getSelectedComponent() == departmentPanel) {
                 departmentPanel.refreshDepartmentTable();
@@ -48,11 +43,16 @@ public class MainFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         tabbedPane = new javax.swing.JTabbedPane();
+        departmentPanel = new com.mycompany.lab7.gui.DepartmentPanel();
+        employeePanel = new com.mycompany.lab7.gui.EmployeePanel();
         lblWelcome = new javax.swing.JLabel();
         btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Employee Management System");
+
+        tabbedPane.addTab("Departments", departmentPanel);
+        tabbedPane.addTab("Employees", employeePanel);
 
         lblWelcome.setText("Welcome, Admin");
 
@@ -110,6 +110,8 @@ public class MainFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogout;
+    private com.mycompany.lab7.gui.DepartmentPanel departmentPanel;
+    private com.mycompany.lab7.gui.EmployeePanel employeePanel;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JTabbedPane tabbedPane;
     // End of variables declaration//GEN-END:variables

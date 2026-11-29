@@ -28,6 +28,10 @@ public class DepartmentPanel extends javax.swing.JPanel {
 
     public DepartmentPanel(EmployeeHandler handler) {
         this();
+        setHandler(handler);
+    }
+
+    public void setHandler(EmployeeHandler handler) {
         this.handler = handler;
         refreshDepartmentTable();
     }

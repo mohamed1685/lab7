@@ -26,8 +26,14 @@ public class EmployeePanel extends javax.swing.JPanel {
 
     public EmployeePanel(EmployeeHandler handler) {
         this();
+        setHandler(handler);
+    }
+
+    public void setHandler(EmployeeHandler handler) {
         this.handler = handler;
-        refreshEmployeeTable(this.handler.getAllEmployees());
+        if (this.handler != null) {
+            refreshEmployeeTable(this.handler.getAllEmployees());
+        }
     }
 
     @SuppressWarnings("unchecked")
